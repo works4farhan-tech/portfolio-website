@@ -1,34 +1,44 @@
-import { PropsWithChildren } from "react";
+import { PropsWithChildren, useEffect, useState } from "react";
 import "./styles/Landing.css";
 
 const Landing = ({ children }: PropsWithChildren) => {
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    document.fonts.ready.then(() => {
+      setReady(true);
+    });
+  }, []);
+
   return (
-    <>
-      <div className="landing-section" id="landingDiv">
-        <div className="landing-container">
-          <div className="landing-intro">
-            <h2>Hello! I'm</h2>
-            <h1>
-              AKASH
-              <br />
-              <span>MALHOTRA</span>
-            </h1>
-          </div>
-          <div className="landing-info">
-            <h3>Co-Founder &</h3>
-            <h2 className="landing-info-h2">
-              <div className="landing-h2-1">Tech</div>
-              <div className="landing-h2-2">Business</div>
-            </h2>
-            <h2>
-              <div className="landing-h2-info">Business</div>
-              <div className="landing-h2-info-1">Tech</div>
-            </h2>
-          </div>
+    <section className={`landing-section ${ready ? "is-ready" : ""}`} id="landing">
+      <div className="landing-container">
+
+        {/* HERO TEXT */}
+        <div className="landing-intro">
+          <h2>Hello! I'm</h2>
+          <h1>
+            MOHAMMED <br />
+            <span>FARHAN</span>
+          </h1>
         </div>
+
+        {/* ROLE TEXT */}
+        <div className="landing-info">
+          <h3>IT Support Specialist &</h3>
+
+          <h2 className="role-primary">
+            Project Coordinator
+          </h2>
+
+          <h2 className="role-secondary">
+            Infrastructure & Networking
+          </h2>
+        </div>
+
         {children}
       </div>
-    </>
+    </section>
   );
 };
 
